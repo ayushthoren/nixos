@@ -8,6 +8,7 @@
     ./kernel.nix
     ./locale.nix
     ./networking.nix
+    ./syncthing.nix
     ./nix.nix
     ./secrets.nix
     ./ssh.nix
