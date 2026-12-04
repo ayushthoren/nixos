@@ -6,6 +6,10 @@
 
   environment.systemPackages = with pkgs; [
     efibootmgr
+    efitools
+    sbctl
+    openssl
+    mokutil
     lshw
     wget
     cacert

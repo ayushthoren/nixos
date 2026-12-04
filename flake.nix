@@ -18,6 +18,8 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
+    chaotic-nyx.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/master";
 
     sops-nix = {

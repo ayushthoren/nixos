@@ -26,6 +26,7 @@
     enable = true;
     variant = "zen4";
   };
+  eac.enable = true;
   secrets.enable = true;
   nvidia.enable = true;
   ollama.enable = true;

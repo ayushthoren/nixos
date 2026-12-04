@@ -4,6 +4,7 @@
     inputs.nix-flatpak.nixosModules.nix-flatpak
     ./audio.nix
     ./applications.nix
+    ./eac.nix
     ./gaming.nix
     ./files.nix
     ./graphics.nix
