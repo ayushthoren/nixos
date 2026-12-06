@@ -7,6 +7,7 @@
   environment.systemPackages = with pkgs; [
     # Games
     prismlauncher
+    heroic
   ];
 
   services.flatpak.packages = [
