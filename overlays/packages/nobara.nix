@@ -4,9 +4,9 @@ final: prev:
 let
   inherit (prev) lib;
 
-  version = "7.3.7";
+  version = "7.3.8";
   release = "${version}-201.eac.nobara.fc44.x86_64";
-  nvidiaVersion = "620.70.06";
+  nvidiaVersion = "620.85.02";
 
   fetch = repo: file: sha256:
     prev.fetchurl {
@@ -16,13 +16,13 @@ let
 
   rpms = [
     (fetch "linux-nobara-mainline" "kernel-eac-core-${release}.rpm"
-      "1b47eee74c97880a5f5553dc90371309abcfa917b49f86bbda468de8a8522419")
+      "f1c00883859c2108f587adc6e2c95280d205b0b618626b27d7005e9fecbb6190")
 
     (fetch "linux-nobara-mainline" "kernel-eac-modules-${release}.rpm"
-      "5d45cd4e4a4caa8de6c63746683b64b09bcddc0e4fa42f83035962f813101654")
+      "5c5adb8b32204106f9dfc6a171f287711490e80fd7042fd61605726d6132dda6")
 
-    (fetch "linux-nobara-mainline" "kmod-nvidia-prod-signed-${release}-${nvidiaVersion}-19.fc44.x86_64.rpm"
-      "069b2ec6fa9683908d01d3a937f65b14e95565aec9d91d4373b8235a6448bba7")
+    (fetch "linux-nobara-mainline" "kmod-nvidia-prod-signed-${release}-${nvidiaVersion}-24.fc44.x86_64.rpm"
+      "75eb14c188927eb17cb16b25b430f4673e55f660f2059767535afdcbcd847368")
 
     (fetch "nobara-updates" "grub2-efi-x64-2.12-68.fc44.x86_64.rpm"
       "66cba9e88c5c15bc82080db6ff2434d86895b169c6561d56107a78733bf387ee")
@@ -30,8 +30,8 @@ let
     (fetch "fedora" "shim-x64-16.1-7.x86_64.rpm"
       "4badee0c00c4c41a53f41c8a2dd566dca815ca051f1d2fba92490d0a0194f5c3")
 
-    (fetch "nobara-updates" "nobara-eac-certs-1.2-2.fc44.noarch.rpm"
-      "aa9c8ab08fedfbb9960e5bd2ccec3042c2fe487ea5b1eb29e9c061e3921d4ed5")
+    (fetch "nobara-updates" "nobara-eac-certs-1.2-3.fc44.noarch.rpm"
+      "e1c193dc25f5f668aba3617161f913b13c0ea3a263b8b905b30055c6aaa4cf6d")
   ];
 
   # Extract the signed binaries without modifying their contents
@@ -134,7 +134,7 @@ let
 
   nvidiaUserspace = (prev.linuxPackages.nvidiaPackages.mkDriver {
     version = nvidiaVersion;
-    sha256_64bit = "1cflmw275gpwpkjs4qh3my8980wd4dv9qgfapicpbh08plx8w499";
+    sha256_64bit = "0d75jm1viz2dlyrsil5l1sbyyr5qa2ad2l2npnwx98qcd4g8lkby";
     useSettings = false;
     usePersistenced = false;
   }).override {
