@@ -1027,7 +1027,12 @@ inputs.nixpkgs.lib.composeManyExtensions [
       optimizedKernelPackages = lib.mapAttrs (
         variant: packages:
         packages.extend (
-          _: prev: {
+          self: prev: {
+            # Keep kernel header store paths out of external C modules
+            kernelModuleMakeFlags = prev.kernelModuleMakeFlags ++ [
+              "KCFLAGS=-fmacro-prefix-map=${self.kernel.dev}/=/kernel/"
+            ];
+
             kernel = prev.kernel.override {
               # Explicit module selection
               autoModules = false;
